@@ -1234,11 +1234,16 @@ version = "0.1.0"
 dependencies = [
  "avian3d",
  "bevy",
+ "camera",
  "fastrand",
+ "input",
  "leafwing-input-manager",
  "leafwing_abilities",
  "log",
+ "physics",
+ "player",
  "serde",
+ "ui",
  "univis_ui",
 ]
 
@@ -1921,6 +1926,17 @@ dependencies = [
  "rustix 0.38.44",
  "wayland-backend",
  "wayland-client",
+]
+
+[[package]]
+name = "camera"
+version = "0.1.0"
+dependencies = [
+ "avian3d",
+ "bevy",
+ "input",
+ "physics",
+ "player",
 ]
 
 [[package]]
@@ -3241,6 +3257,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "input"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+ "leafwing-input-manager",
+]
+
+[[package]]
 name = "inventory"
 version = "0.3.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4326,6 +4350,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "physics"
+version = "0.1.0"
+dependencies = [
+ "avian3d",
+ "bevy",
+]
+
+[[package]]
 name = "pin-project"
 version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4373,6 +4405,16 @@ name = "plain"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+
+[[package]]
+name = "player"
+version = "0.1.0"
+dependencies = [
+ "avian3d",
+ "bevy",
+ "input",
+ "physics",
+]
 
 [[package]]
 name = "plotters"
@@ -5544,6 +5586,14 @@ name = "typewit"
 version = "1.15.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bc19094686c694eb41b3b99dcc2f2975d4b078512fa22ae6c63f7ca318bdcff7"
+
+[[package]]
+name = "ui"
+version = "0.1.0"
+dependencies = [
+ "bevy",
+ "univis_ui",
+]
 
 [[package]]
 name = "unicode-bidi"

@@ -6,8 +6,5 @@ pub enum GameState {
     MainMenu,
     Playing,
     Paused,
-}
-
-pub fn is_running(res: Res<State<GameState>>) -> bool {
-    res.get() == &GameState::Playing
+    Settings,
 }

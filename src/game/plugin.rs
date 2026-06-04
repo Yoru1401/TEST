@@ -1,7 +1,4 @@
-use crate::game::{
-    setup_playground, CameraPlugin, GameState, InputPlugin, PhysicsPlugin,
-    PlayerPlugin, UIPlugin,
-};
+use crate::game::{setup_playground, GameState};
 use crate::prelude::*;
 
 pub struct GamePlugin;
@@ -15,14 +12,22 @@ impl Plugin for GamePlugin {
             }),
             ..default()
         }));
-        app.add_plugins((
-            PhysicsPlugin,
-            InputPlugin,
-            PlayerPlugin,
-            CameraPlugin,
-            UIPlugin,
-        ));
+
         app.init_state::<GameState>();
+
+        // Register reusable library plugins
+        app.add_plugins((
+            PhysicsPlugin { playing_state: GameState::Playing },
+            InputPlugin,
+            PlayerPlugin { playing_state: GameState::Playing },
+            CameraPlugin { playing_state: GameState::Playing },
+        ));
+
+        // Register custom core game plugins
+        app.add_plugins((
+            crate::game::ui::CustomUIPlugin,
+        ));
+
         app.add_systems(OnEnter(GameState::Playing), setup_playground);
     }
 }

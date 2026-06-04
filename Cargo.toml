@@ -3,10 +3,16 @@ name = "bevy_playground"
 version = "0.1.0"
 edition = "2021"
 
-[features]
-debug = ["bevy/debug"]
+[workspace]
+members = [
+    "libs/physics",
+    "libs/input",
+    "libs/ui",
+    "libs/player",
+    "libs/camera",
+]
 
-[dependencies]
+[workspace.dependencies]
 bevy = { version = "0.18", features = ["bevy_core_pipeline"] }
 avian3d = "0.6"
 serde = { version = "1", features = ["derive"] }
@@ -15,12 +21,35 @@ fastrand = "2.1"
 univis_ui = "0.2.0-alpha.1"
 leafwing-input-manager = "0.20.0"
 leafwing_abilities = "0.12.0"
+physics = { path = "libs/physics" }
+input = { path = "libs/input" }
+ui = { path = "libs/ui" }
+player = { path = "libs/player" }
+camera = { path = "libs/camera" }
+
+[features]
+debug = ["bevy/debug"]
+
+[dependencies]
+bevy = { workspace = true }
+avian3d = { workspace = true }
+serde = { workspace = true }
+log = { workspace = true }
+fastrand = { workspace = true }
+univis_ui = { workspace = true }
+leafwing-input-manager = { workspace = true }
+leafwing_abilities = { workspace = true }
+physics = { workspace = true }
+input = { workspace = true }
+ui = { workspace = true }
+player = { workspace = true }
+camera = { workspace = true }
+
 
 [profile.dev]
 debug = 0
 strip = "debuginfo"
 opt-level = 1
-features = ["debug"]
 
 [profile.dev.package."*"]
 opt-level = 3

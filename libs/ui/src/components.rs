@@ -2,48 +2,9 @@ use bevy::color::Color;
 use bevy::prelude::*;
 use univis_ui::prelude::*;
 
-use crate::game::states::GameState;
-
-#[derive(Component)]
-pub struct MenuButton {
-    pub variant: MenuButtonVariant,
-    pub action: MenuButtonAction,
-}
-
-#[derive(Component, Clone)]
-pub enum MenuButtonVariant {
-    Start,
-    Resume,
-    Quit,
-}
-
-#[derive(Component, Clone)]
-pub enum MenuButtonAction {
-    Transition(GameState),
-    Quit,
-}
-
-impl MenuButton {
-    pub fn start() -> Self {
-        Self {
-            variant: MenuButtonVariant::Start,
-            action: MenuButtonAction::Transition(crate::game::states::GameState::Playing),
-        }
-    }
-
-    pub fn resume() -> Self {
-        Self {
-            variant: MenuButtonVariant::Resume,
-            action: MenuButtonAction::Transition(crate::game::states::GameState::Playing),
-        }
-    }
-
-    pub fn quit() -> Self {
-        Self {
-            variant: MenuButtonVariant::Quit,
-            action: MenuButtonAction::Transition(crate::game::states::GameState::MainMenu),
-        }
-    }
+#[derive(Component, Clone, Debug)]
+pub struct MenuButton<A> {
+    pub action: A,
 }
 
 pub struct ButtonColors {
@@ -80,9 +41,9 @@ impl ButtonColors {
 
 #[derive(Bundle)]
 pub struct ScreenRootBundle {
-    pub(crate) root: UScreenRoot,
-    pub(crate) node: UNode,
-    pub(crate) layout: ULayout,
+    pub root: UScreenRoot,
+    pub node: UNode,
+    pub layout: ULayout,
 }
 
 impl Default for ScreenRootBundle {
@@ -108,10 +69,10 @@ impl Default for ScreenRootBundle {
 
 #[derive(Bundle)]
 pub struct ButtonBundle {
-    node: UNode,
-    layout: ULayout,
-    interaction: UInteraction,
-    interaction_colors: UInteractionColors,
+    pub node: UNode,
+    pub layout: ULayout,
+    pub interaction: UInteraction,
+    pub interaction_colors: UInteractionColors,
 }
 
 impl ButtonBundle {
